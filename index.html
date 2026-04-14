@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #ffc0cb;
+    margin-top: 100px;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 35px;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #yes {
+    background-color: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background-color: #444;
+    color: white;
+    position: absolute;
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will You Be My Date On Sunday? 💖</h1>
+
+<button id="yes" onclick="yesAnswer()">Yes 💕</button>
+<button id="no" onclick="noClick()" onmouseover="escapeNo()">No 😢</button>
+
+<h2 id="response"></h2>
+
+<script>
+let noClicks = 0;
+let yesSize = 18;
+let escapeMode = false;
+
+function yesAnswer() {
+  document.getElementById("response").innerHTML =
+    "YAY!! 💖 See you on Sunday!! 🥰";
+  document.getElementById("question").innerHTML =
+    "You made me the happiest 💕";
+}
+
+function noClick() {
+  let response = document.getElementById("response");
+  let noBtn = document.getElementById("no");
+  let yesBtn = document.getElementById("yes");
+
+  noClicks++;
+
+  // LALAKI YES EVERY CLICK
+  yesSize += 12;
+  yesBtn.style.fontSize = yesSize + "px";
+
+  if (noClicks == 1) {
+    response.innerHTML = "Aww 😢 sure ka?";
+  } else if (noClicks == 2) {
+    response.innerHTML = "Malulungkot ako ng sobra 😭";
+  } else if (noClicks == 3) {
+    response.innerHTML = "Iiyak na ako huhuhu 💔";
+    noBtn.style.fontSize = "12px";
+  } else {
+    response.innerHTML = "Hindi mo na ako mahuhuli 😏";
+    escapeMode = true; // ACTIVATE RUN MODE
+  }
+}
+
+// RUNNING BUTTON (kahit hover lang di na mahuhuli)
+function escapeNo() {
+  if (!escapeMode) return;
+
+  let noBtn = document.getElementById("no");
+
+  let x = Math.random() * window.innerWidth * 0.8;
+  let y = Math.random() * window.innerHeight * 0.8;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
